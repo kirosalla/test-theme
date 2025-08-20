@@ -1,0 +1,385 @@
+
+/* LUXE BOUTIQUE - Fashion Header Styles */
+
+/* Enhanced Top Nav with Luxury Feel */
+.top-navbar {
+  @apply flex py-3 min-h-[56px] backdrop-blur-sm;
+  position: relative;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 248, 248, 0.98) 100%);
+    z-index: -1;
+  }
+
+  @screen lg {
+    @apply py-2;
+  }
+
+  .topnav-has-bg & {
+    @apply bg-[color:var(--topnav-bg)];
+  }
+
+  .topnav-has-gradient & {
+    @apply bg-gradient-to-r from-[color:var(--topnav-gradient-from)] to-[color:var(--topnav-gradient-to)];
+  }
+
+  .topnav-has-text-color & {
+    @apply text-[color:var(--topnav-text-color)];
+  }
+
+  .s-search-input{
+    @apply bg-white/80 hover:bg-white border border-gray-200/50 rounded-full px-4 py-2 transition-all duration-300;
+    backdrop-filter: blur(10px);
+    
+    &:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .s-search-results{
+      @apply w-screen max-w-[100vw] rtl:-left-2.5 ltr:-right-2.5; 
+    }
+  } 
+
+  .topnav-is-dark & {
+    @apply bg-dark text-gray-300;
+
+    .btn--circle-gray,
+    .btn--rounded-gray,
+    .s-search-input{
+      @apply bg-gray-100/10 hover:bg-gray-100/[0.15]
+    }
+
+    .topnav-link-item{
+      @apply border-gray-300/10;
+    }
+
+    .s-search-input{
+      @apply text-white;
+    }
+  }
+
+  .search-btn{
+    @apply grow sm:grow-0 justify-start md:justify-center;
+  }
+}
+
+// contacs menu items - pages menu items
+.topnav-link-item{
+  @apply inline-block transition duration-300 px-4 rtl:last:pl-0 ltr:last:pr-0 py-px text-sm leading-none ltr:border-r rtl:border-l border-gray-200 ltr:last:border-0 rtl:last:border-0 hover:opacity-80;
+
+  &.right-side{
+    @apply rtl:first:pr-0 ltr:first:pl-0
+  }
+}
+
+/* LUXE BOUTIQUE - Enhanced Main Nav */
+.main-nav-container {
+  @apply min-h-[68px] lg:min-h-[84px];
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--color-primary) 50%, transparent 100%);
+    opacity: 0.3;
+  }
+  
+  // Custom background Color
+  .has-bg &,
+  .has-bg & .sub-menu{
+    @apply bg-[color:var(--mainnav-bg)];
+  }
+
+  // Custom text color
+  .has-text-color & {
+    @apply text-[color:var(--mainnav-text-color)];
+  }
+}
+
+/* Enhanced Menu Items */
+.menu-item {
+  @apply flex items-center px-6 py-3 sm:text-sm text-gray-600 transition-all duration-300 hover:bg-gradient-to-r hover:from-transparent hover:to-gray-50;
+  position: relative;
+  font-weight: 500;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+  
+  &:hover {
+    color: var(--color-primary);
+    
+    &::before {
+      width: 80%;
+    }
+  }
+
+  &.logout{
+    @apply text-red-400;
+  }
+
+  &.is-active{
+    @apply text-primary bg-gradient-to-r from-transparent to-gray-50;
+    
+    &::before {
+      width: 80%;
+    }
+  }
+}
+
+/* Luxury Brand Logo Area */
+.navbar-brand {
+  position: relative;
+  
+  img {
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+  
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-d) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Enhanced Search Bar */
+.header-search {
+  position: relative;
+  
+  .search-input {
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    padding: 0.75rem 1.5rem;
+    padding-right: 3rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    
+    &:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+      outline: none;
+    }
+  }
+  
+  .search-btn {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--color-primary);
+    border: none;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: var(--color-primary-d);
+      transform: translateY(-50%) scale(1.1);
+    }
+  }
+}
+
+/* Cart & User Actions Enhancement */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  
+  .action-btn {
+    position: relative;
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    
+    &:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+    }
+    
+    .badge {
+      position: absolute;
+      top: -0.5rem;
+      right: -0.5rem;
+      background: var(--color-primary);
+      color: white;
+      border-radius: 50%;
+      width: 1.25rem;
+      height: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      animation: pulse 2s infinite;
+    }
+  }
+}
+
+/* Mobile Menu Enhancement */
+@media (max-width: 1024px) {
+  .mobile-menu {
+    background: white;
+    backdrop-filter: blur(20px);
+    border-radius: 1rem 1rem 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    
+    .menu-item {
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+/* Sticky Header */
+.main-nav-container {
+  &.animated {
+    .inner {
+      transition: top 0.5s, transform 0.5s, -webkit-transform 0.5s, opacity 0.4s;
+    }
+  }
+
+  &.fixed-pinned {
+    .inner {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      width: 100%;
+      z-index: 29;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      transform: translate3d(0, -100%, 0);
+
+      @media (max-width: 1024px){
+        transform: none;
+        top: -70px;
+      }
+    }
+
+    .navbar-brand {
+      img {
+        max-height: 40px;
+      }
+
+      h4 {
+        line-height: 1;
+      }
+    }
+
+    .main-menu > li > a {
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+  }
+
+  &.fixed-header {
+    .inner {
+      transform: translate3d(0, 0, 0);
+
+      @media (max-width: 1024px){
+        transform: none;
+        top: 0;
+      }
+    }
+  }
+}
+
+.navbar-brand {
+  @apply items-center flex my-2 lg:my-0;
+
+  img {
+    @apply w-auto max-h-12 max-w-[100px] xs:max-w-[170px];
+  }
+}
+
+// Mainnav cart icon
+.header-btn{
+  @apply border-none outline-none transition-opacity hover:opacity-80;
+
+  &__icon{
+    @apply text-xl w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-700;
+    &.icon{
+      @apply mr-[9px] rtl:ml-[9px] rtl:mr-[unset];
+    }
+  }
+}
+
+salla-user-menu{
+  @apply shrink-0;
+}
+
+// cart summary
+.s-cart-summary-total{
+  @apply text-black font-[600];
+}
+
+.s-cart-summary-count{
+  @apply -top-0.5 ltr:-left-1.5 rtl:-right-1.5 bg-red-800;
+}
+
+#nav-cart{
+  @apply flex items-center rtl:mr-4 ltr:ml-4 relative whitespace-nowrap;
+
+  .icon{
+    @apply rtl:ml-2 ltr:mr-2;
+  }
+
+  span{
+    @apply absolute top-1 rtl:-right-2 ltr:-left-2;
+  }
+}
+
+
+// Search
+.header-search{
+  .s-search-results{
+    @apply z-10;
+  }
+}

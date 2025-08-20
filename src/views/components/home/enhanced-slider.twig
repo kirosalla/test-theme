@@ -1,0 +1,68 @@
+{#
+| Variable                       | Type     | Description                                                                  |
+|--------------------------------|----------|------------------------------------------------------------------------------|
+| component                      | object   | Contains merchant settings for fields from twilight.json `component` section |
+| component.slides[].image       | string   | Image url                                                                    |
+| component.slides[].title       | ?string  |                                                                              |
+| component.slides[].description | ?string  |                                                                              |
+| component.slides               | object[] | list of slides                                                               |
+| position                       | int      | Sorting number start from zero                                               |
+#}
+<section class="s-block s-block--hero-slider s-block--full-bg wide-placeholder luxe-hero"> 
+    <salla-slider 
+      id="main-slider-{{ position }}"
+      auto-play
+      slider-config='{
+        "lazy": "false",
+        "speed": 800,
+        "effect": "fade"
+      }'
+      type="fullwidth">
+        <div slot="items">
+            {% for slide in component.slides %}
+                <div class="swiper-slide w-full min-h-[400px] lg:min-h-[600px] bg-dark relative luxe-slide">
+					<div style="background-image: url({{ slide.image }});" class="overlay-bg bg-cover bg-center absolute inset-0 luxe-bg"></div>
+                    
+                    <!-- Elegant overlay for better text readability -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-black/20 to-transparent"></div>
+                    
+                    <div class="flex-center container pb-16 sm:pb-0 home-slider__content relative h-full">
+                        <div class="w-5/6 text-center md:w-8/12 lg:w-6/12 text-white luxe-content">
+                            <!-- Fashion-focused content with animations -->
+                            <div class="luxe-badge mb-6" data-swiper-parallax="-200">
+                                <span class="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium tracking-wide">
+                                    ✨ Luxury Fashion Collection
+                                </span>
+                            </div>
+                            
+                            <h2 data-swiper-parallax="-500" class="font-heading text-3xl lg:text-5xl xl:text-6xl font-bold leading-tight mb-6 luxe-title">
+                                {{ slide.title }}
+                            </h2>
+                            
+                            <p data-swiper-parallax="-300" class="text-lg lg:text-xl font-light leading-relaxed mb-8 opacity-90 luxe-description">
+                                {{ slide.description }}
+                            </p>
+                            
+                            <!-- Call-to-action buttons -->
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center" data-swiper-parallax="-100">
+                                <a href="{{ store.url }}/products" class="luxe-btn luxe-btn--primary">
+                                    Shop Collection
+                                </a>
+                                <a href="{{ store.url }}/brands" class="luxe-btn luxe-btn--secondary">
+                                    Explore Brands
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Scroll indicator -->
+                    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/70 animate-bounce">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </salla-slider>
+</section> 

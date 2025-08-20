@@ -1,0 +1,334 @@
+salla-slider{ 
+  @apply block;
+  
+  &.details-slider{
+    .s-slider-container{ 
+      @apply bg-white border-[1px] rounded-md;
+    }
+
+    .swiper-slide{
+      @apply relative rounded-md bg-white ring-1 ring-inset ring-gray-100;
+    }
+
+    salla-button.btn--wishlist{
+      @apply absolute rtl:right-4 ltr:left-4 bottom-4 z-[2] sm:hidden;
+    }
+
+    .s-slider-block__title-nav{
+      @apply hidden sm:flex;
+    }
+  }
+
+  .slide--one-fourth{
+    @apply h-auto w-full sm:w-1/2 md:w-1/3 lg:w-1/4 max-w-[250px] sm:max-w-[320px];
+  }
+
+  .slide--one-sixth{
+    @apply w-1/2 sm:w-2/6 md:w-1/4 lg:w-1/6;
+  }
+
+
+  // Fix Flickering in Safari 
+  .swiper-slide{
+    -webkit-transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+.promotion-title{
+  @apply absolute z-10 top-4 rtl:right-0 ltr:left-0 font-bold text-sm bg-red-800 text-white rtl:rounded-l-md ltr:rounded-r-md;
+  @apply w-auto m-0 px-3 py-2 #{!important};
+}
+
+.home-slider {
+  &__slide {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    &:not(.loaded) {
+      .overlay {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+// Photos block slider
+salla-slider.photos-slider {
+  .swiper-pagination-bullets.swiper-pagination-horizontal{
+    @apply bottom-0;
+  }
+
+  .swiper{
+    @apply rtl:pl-6 ltr:pr-6 rtl:md:pl-12 ltr:md:pr-12 pb-10;
+  }
+
+  .swiper{
+    @apply w-full mx-0;
+  }
+
+  &:not(.hydrated) > div {
+    @apply justify-center;
+  }
+
+  .swiper-slide {
+    @apply h-auto w-full lg:w-[80%] relative rounded-md overflow-hidden mx-1.5 md:mx-3 lg:mx-4;
+  }
+  
+  .swiper-pagination-bullet:not(.swiper-pagination-bullet-active){
+    @apply bg-gray-300;
+  }
+  
+  @media (max-width: 1024px) {
+    .swiper{
+      @apply rtl:pr-4 ltr:pl-4;
+    }
+
+    .swiper-slide {
+      @apply px-0;
+    }
+  }
+}
+
+.swiper:not(.swiper-initialized) {
+  .swiper-button {
+    opacity: 0;
+  }
+}
+
+// testimonials-slider
+.s-block--testimonials{
+  &.container{
+    @apply p-0 lg:px-2.5;
+  }
+
+  .s-slider-block__title{
+    @apply px-2.5 lg:px-0;
+
+    &-nav{
+      @apply hidden lg:flex max-w-[88%] top-[65%] #{!important};
+
+      button{ 
+        @apply border-gray-100 shadow-gray-300 #{!important};
+      }
+    }
+  }
+}
+
+
+.best-products-slider {
+  .swiper-wrapper {
+    @media screen and (min-width: 768px) {
+      height: 510px;
+
+      .swiper-slide {
+        height: calc((100% - 30px) / 2);
+      }
+    }
+  }
+}
+
+//general
+.swiper-button-disabled {
+  opacity: 0.5;
+}
+
+// bullet pagination -------
+salla-slider{
+  .swiper-pagination-bullet {
+    width: 20px;
+    border-radius: 5px;
+    background: #fff;
+    opacity: 0.3;
+
+    &-active {
+      opacity: 1;
+      background-color: var(--color-primary);
+    }
+  }
+
+  .swiper-pagination-bullets.swiper-pagination-horizontal{
+    @apply bottom-3 sm:bottom-6; 
+  }
+}
+
+
+// Offer slider
+.offer-slider .s-slider-block__title{
+  @apply mb-5 relative; 
+
+  &:before{
+    @apply text-5xl font-normal text-red-50 absolute leading-none top-4 rtl:right-0 ltr:left-0;
+    content: "\ee30";
+    font-family: 'sallaicons';
+  }
+
+  h2{
+    @apply text-lg text-red-400;
+  }
+
+  p{
+    @apply mt-1 leading-6 line-clamp-none;
+  }
+}
+
+.bank-offer .s-slider-block__title {
+  @apply hidden;
+}
+
+// move to slider component
+model-viewer[style*="width"]:before{
+  @apply hidden;
+}
+
+
+// Blog slider
+.blog-slider{
+  .swiper-slide img{
+    @apply min-h-[380px] max-h-[480px] md:max-h-[680px];
+  }
+}
+
+/* LUXE BOUTIQUE - Fashion Hero Slider Styles */
+.luxe-hero {
+  position: relative;
+  overflow: hidden;
+  
+  .luxe-slide {
+    position: relative;
+    
+    .luxe-bg {
+      transition: transform 0.8s ease-out;
+      transform: scale(1);
+    }
+    
+    &:hover .luxe-bg {
+      transform: scale(1.05);
+    }
+  }
+  
+  .luxe-content {
+    animation: fadeInUp 1s ease-out;
+    
+    .luxe-badge {
+      animation: fadeInDown 1s ease-out 0.3s both;
+    }
+    
+    .luxe-title {
+      font-family: var(--font-heading);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1s ease-out 0.5s both;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .luxe-description {
+      animation: fadeInUp 1s ease-out 0.7s both;
+    }
+  }
+}
+
+/* Luxury Button Styles */
+.luxe-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 2rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.875rem;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  &:hover::before {
+    left: 100%;
+  }
+  
+  &--primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-d) 100%);
+    color: white;
+    border: 2px solid var(--color-primary);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, var(--color-primary-d) 0%, var(--color-primary) 100%);
+    }
+  }
+  
+  &--secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    backdrop-filter: blur(10px);
+    
+    &:hover {
+      background: white;
+      color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .luxe-hero {
+    .luxe-content {
+      .luxe-title {
+        font-size: 2rem;
+        line-height: 1.1;
+      }
+      
+      .luxe-description {
+        font-size: 1rem;
+      }
+    }
+    
+    .luxe-btn {
+      padding: 0.75rem 1.5rem;
+      font-size: 0.8rem;
+    }
+  }
+}
